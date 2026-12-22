@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: sentinel-impact-panel
+      resource: sentinel-ui
+      resolver:
+        function: sentinel-resolver
+      viewportSize: medium
+      title: Sentinel impact analysis
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: sentinel-resolver
+      handler: src/forge-resolver.handler
+resources:
+  - key: sentinel-ui
+    path: forge-dist
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  # Run `npx @forge/cli register sentinel-engineering-intelligence` to replace this placeholder.
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
